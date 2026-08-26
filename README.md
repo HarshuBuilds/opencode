@@ -127,3 +127,11 @@ If you are working on a project that's related to OpenCode and is using "opencod
 ---
 
 **Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+
+## AGE Fork
+
+This fork lives on branch `agentic-dev` and is maintained as a shallow clone of `sst/opencode` inside the Agentic Game Engine (AGE) repository at `ide/`. It tracks upstream `dev` but adds the AGE bridge layer so the same OpenCode codebase can be vendored and version-pinned by the AGE desktop app without diverging from upstream tooling or plugins.
+
+Godot is embedded/bundled in the AGE desktop app — it ships inside the app bundle (under `resources/godot/`) and requires no separate install. The AGE Hub launches Godot with the `age_bridge` addon, which watches the project filesystem, syncs scene and script changes from agentic runs, and reports editor events back to the Hub so artists and agents collaborate in the same live project.
+
+The OpenCode daemon from this `ide` submodule runs alongside the AGE platform server on `http://127.0.0.1:7420`, and the two communicate over that local origin. The plugin at `ide/plugins/age-bridge` (monorepo path `packages/age-bridge`, package `@agentic/age-bridge`) proxies `age.create_project`, `age.loop_run`, and `age.tool_execute` to the AGE REST API (`/api/projects`, `/api/loop/run`, `/api/tools/:id/execute`) via plain `fetch` calls, keeping the bridge under 80 lines with no external dependencies and configured via `.opencode/age.json`.

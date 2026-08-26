@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@agentic/age-bridge",
+  "version": "0.1.0",
+  "description": "Agentic Game Engine bridge — proxies OpenCode commands to AGE backend on http://127.0.0.1:7420",
+  "type": "module",
+  "main": "src/index.ts",
+  "contributes": {
+    "commands": [
+      {
+        "command": "age.create_project",
+        "title": "AGE: Create Project"
+      },
+      {
+        "command": "age.loop_run",
+        "title": "AGE: Run Loop"
+      },
+      {
+        "command": "age.tool_execute",
+        "title": "AGE: Execute Tool"
+      }
+    ]
+  },
+  "keywords": ["opencode", "age", "godot", "bridge"]
+}
